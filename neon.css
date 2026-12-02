@@ -65,3 +65,9 @@ section.alt{
 .course-hero{background:radial-gradient(60% 80% at 80% 0%,rgba(57,255,20,.16),transparent 60%),var(--bg2)}
 @media (max-width:980px){ .toc{background:rgba(3,18,10,.95)} }
 /* cap nhat 2026-12-02 */
+
+/* Nhan "Forex • Vang" o goc tren ben trai anh, "Kien tri • Ky luat" o duoi ben phai */
+.hero-art .chip.a,.ring.plain ~ .chip.a{top:3%;bottom:auto;left:-4%}
+.hero-art .chip.b,.ring.plain ~ .chip.b{bottom:7%;right:-4%}
+.chip{background:rgba(3,18,10,.85);border:1px solid rgba(57,255,20,.35);backdrop-filter:blur(8px)}
+@media (max-width:980px){ .hero-art .chip.a,.ring.plain ~ .chip.a{left:0} .hero-art .chip.b,.ring.plain ~ .chip.b{right:0} }

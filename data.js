@@ -15,7 +15,7 @@ window.SITE = {
   bio: "Mình chia sẻ công cụ, chỉ báo và kiến thức giao dịch Forex, vàng theo cách dễ hiểu nhất để người mới có lộ trình rõ ràng và giữ được kỷ luật.",
   avatar: "images/avatar.webp",
   avatarShape: "plain",   // plain = anh tron co vien san | wide = logo chu nhat | xoa dong nay = anh chan dung (tu them vien vang)
-  chips: ["Forex • Vàng", "Nhẫn • Tâm • Hiểu"],
+  chips: ["Forex • Vàng", "Kiên trì • Kỷ luật"],
   stats: [],                           // chưa có số liệu: để trống. Muốn thêm: { value: "5+", label: "Năm kinh nghiệm" }
 
   /* ---------- 2. THÔNG TIN LIÊN HỆ ----------
