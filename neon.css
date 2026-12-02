@@ -1,0 +1,66 @@
+/* =====================================================================
+   NỀN XANH LÁ NEON — file này nạp sau style.css và hv.css để đè màu nền.
+   Muốn quay lại nền cũ: xóa dòng <link rel="stylesheet" href="neon.css"> trong index.html.
+   Đổi độ sáng neon: sửa --neon bên dưới.
+   ===================================================================== */
+:root{
+  --neon:#39ff14;
+  --bg:#03120a;
+  --bg2:#062014;
+  --card:#0a2618;
+  --card2:#0e301f;
+  --line:#1b5a34;
+  --muted:#9cc9ad;
+  --text:#ecfff2;
+}
+
+body{
+  background:
+    radial-gradient(50% 40% at 50% 0%,rgba(57,255,20,.10),transparent 70%),
+    var(--bg);
+}
+
+/* Thanh menu */
+.site-header{background:rgba(3,18,10,.82);border-bottom:1px solid rgba(57,255,20,.35);box-shadow:0 0 24px -8px rgba(57,255,20,.45)}
+.nav a:hover{color:var(--neon)}
+
+/* Phần giới thiệu */
+.hero{
+  background:
+    radial-gradient(55% 60% at 85% 10%,rgba(57,255,20,.22),transparent 60%),
+    radial-gradient(50% 55% at 0% 100%,rgba(57,255,20,.16),transparent 60%),
+    linear-gradient(var(--bg),var(--bg2));
+}
+.hero::before{background-image:linear-gradient(rgba(57,255,20,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,20,.07) 1px,transparent 1px)}
+.hero .tagline{color:#d4f5df}
+
+/* Liên hệ */
+#lien-he{
+  border-top:1px solid rgba(57,255,20,.5);
+  background:
+    radial-gradient(60% 90% at 50% 0%,rgba(57,255,20,.20),transparent 70%),
+    radial-gradient(40% 60% at 85% 100%,rgba(57,255,20,.10),transparent 70%),
+    linear-gradient(180deg,var(--bg2),var(--bg));
+}
+#lien-he .sec-head p{color:#cdeed8}
+
+/* Các phần còn lại */
+section.alt{
+  background:
+    radial-gradient(45% 50% at 100% 0%,rgba(57,255,20,.12),transparent 70%),
+    var(--bg2);
+  border-color:rgba(57,255,20,.3);
+}
+#fibo-vp{background:radial-gradient(50% 60% at 0% 0%,rgba(57,255,20,.12),transparent 70%)}
+
+/* Thẻ */
+.card{background:linear-gradient(180deg,var(--card),#061a10);border-color:var(--line)}
+.card:hover{border-color:var(--neon);box-shadow:0 0 0 1px rgba(57,255,20,.35),0 18px 44px -18px rgba(57,255,20,.45)}
+.tool p,.tool li{color:#cfe9d8}
+
+/* Chân trang */
+.site-footer{background:#020c06;border-top-color:rgba(57,255,20,.3)}
+
+/* Trang giáo trình */
+.course-hero{background:radial-gradient(60% 80% at 80% 0%,rgba(57,255,20,.16),transparent 60%),var(--bg2)}
+@media (max-width:980px){ .toc{background:rgba(3,18,10,.95)} }

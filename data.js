@@ -18,7 +18,7 @@ window.SITE = {
   chips: ["Forex • Vàng", "Nhẫn • Tâm • Hiểu"],
   stats: [],                           // chưa có số liệu: để trống. Muốn thêm: { value: "5+", label: "Năm kinh nghiệm" }
 
-  /* ---------- 2. THÔNG TIN LIÊN HỆ (giữ nguyên như bản cũ) ----------
+  /* ---------- 2. THÔNG TIN LIÊN HỆ ----------
      type: zalo | tiktok | facebook | telegram | whatsapp | youtube | email
      qr  : ảnh mã QR (nếu có) – bấm vào sẽ hiện ảnh phóng to                     */
   contacts: [
@@ -30,12 +30,7 @@ window.SITE = {
   /* Nút nổi ở góc màn hình */
   floating: ["zalo"],
 
-  /* ---------- 5. CỘNG ĐỒNG ----------
-     Chưa có nhóm nên phần này đang tự ẩn. Khi có, thêm khối dạng:
-     { type: "zalo", name: "Tên nhóm", desc: "Mô tả", members: "Miễn phí", url: "https://..." }   */
-  communities: [],
-
-  /* ---------- 6. CÔNG CỤ & ĐÀO TẠO ----------
+  /* ---------- 3. CÔNG CỤ & ĐÀO TẠO ----------
      icon: trail | indicator | training      */
   tools: [
     { icon: "trail",     badge: "Công cụ",  name: "Công cụ Trailing Stop",
@@ -72,44 +67,39 @@ window.SITE = {
       cta: { label: "Đăng ký qua Zalo", url: "https://zalo.me/0896622426" } }
   ],
 
-  /* ---------- 7. GIÁO TRÌNH (phần giới thiệu ở trang chủ) ---------- */
-  course: {
-    title: "Forex cơ bản – Tất tần tật cho người mới",
-    desc: "Giáo trình miễn phí, viết như một cuộc trò chuyện: dễ hiểu, ít thuật ngữ, có ví dụ cụ thể. Đọc từ Bài 1 là hiểu được thị trường Forex vận hành thế nào.",
-    /* Nút mời học khóa nâng cao (bấm là mở Zalo). Xóa cả khối advanced nếu không cần. */
-    advanced: {
-      title: "Muốn học khóa nâng cao?",
-      desc: "Đã nắm cơ bản và muốn đi tiếp? Nhắn Zalo để mình tư vấn lộ trình phù hợp với bạn.",
-      label: "Học khóa nâng cao qua Zalo",
-      url: "https://zalo.me/0896622426"
-    },
-    lessons: [
-      { id: "bai-1",  title: "Forex là gì?",                       desc: "Giống như đổi tiền đi du lịch, nhưng ở quy mô lớn." },
-      { id: "bai-2",  title: "Cặp tiền & cách đọc giá",            desc: "Vì sao tiền luôn đi theo cặp." },
-      { id: "bai-3",  title: "Pip, Lot, Đòn bẩy, Ký quỹ",          desc: "Bốn khái niệm quan trọng, giải thích bằng ví dụ." },
-      { id: "bai-4",  title: "Các loại lệnh",                      desc: "Mua, bán, cắt lỗ, chốt lời." },
-      { id: "bai-5",  title: "Khi nào thị trường sôi động?",       desc: "Các phiên giao dịch trong ngày." },
-      { id: "bai-6",  title: "Đọc giá: tin tức & biểu đồ",         desc: "Nến, xu hướng, hỗ trợ và kháng cự." },
-      { id: "bai-7",  title: "Quản lý vốn: giữ tiền để ở lại lâu", desc: "Công thức tính lot, kèm máy tính." },
-      { id: "bai-8",  title: "Tâm lý giao dịch",                   desc: "Chuyện giữ bình tĩnh khi thị trường chạy." },
-      { id: "bai-9",  title: "Bắt đầu như thế nào?",               desc: "Từng bước từ tài khoản demo." },
-      { id: "bai-10", title: "Sai lầm hay gặp & lộ trình học",     desc: "Tránh vết xe đổ của người mới." }
-    ]
-  },
-
-  /* ---------- 8. HỎI ĐÁP (FAQ) ---------- */
-  faq: [
-    { q: "Mình mới bắt đầu, nên học từ đâu?",
-      a: "Bạn cứ đọc giáo trình miễn phí ở trên, bắt đầu từ Bài 1. Mỗi bài đều ngắn và có ví dụ dễ hiểu. Chỗ nào còn thắc mắc, bạn nhắn mình qua Zalo nhé." },
-    { q: "Làm sao để nhận công cụ và chỉ báo?",
-      a: "Bạn nhắn Zalo 0896 622 426 hoặc bấm nút ở từng thẻ trong phần Công cụ. Mình sẽ hướng dẫn bạn cách nhận và cài đặt." },
-    { q: "Nhóm đào tạo kỹ thuật học như thế nào?",
-      a: "Đó là lộ trình học từ cơ bản đến nâng cao, có hướng dẫn trực tiếp. Bạn nhắn Zalo để mình tư vấn chi tiết cho phù hợp với bạn." },
-    { q: "Giao dịch Forex có rủi ro không?",
-      a: "Có, và khá cao. Bạn có thể mất một phần hoặc toàn bộ số vốn. Vì vậy hãy học kỹ, tập trên tài khoản demo trước và chỉ dùng số tiền bạn sẵn sàng chấp nhận mất. Nội dung trên website chỉ để chia sẻ kiến thức, không phải lời khuyên đầu tư." }
+  /* ---------- 4. FIBONACCI & VOLUME PROFILE (MỚI) ----------
+     Cùng kiểu thẻ với phần Công cụ ở trên.
+     icon: fibo | vp
+     image: có thể thay bằng ảnh .webp của bạn (vd "images/fibo.webp") — giữ tỉ lệ 16:9 là đẹp nhất. */
+  analysis: [
+    { icon: "fibo", badge: "Fibonacci", name: "Fibonacci thoái lui & mở rộng",
+      desc: "Đo nhịp sóng gần nhất để tìm vùng giá dễ hồi về, từ đó canh điểm vào lệnh và đặt mục tiêu chốt lời.",
+      image: "images/fibo.svg",
+      features: [
+        "Kéo Fibo đúng từ Đáy lên Đỉnh (hoặc Đỉnh xuống Đáy)",
+        "Vùng vàng 0.5 – 0.618: nơi canh vào lệnh theo xu hướng",
+        "Mức 0.382 / 0.786 để đặt cảnh báo và cắt lỗ",
+        "Fibo mở rộng 1.272 / 1.618 để đặt mục tiêu chốt lời",
+        "Kết hợp hỗ trợ – kháng cự để tăng độ tin cậy"
+      ],
+      cta: { label: "Nhắn Zalo để học Fibo", url: "https://zalo.me/0896622426" } },
+    { icon: "vp", badge: "Volume Profile", name: "Volume Profile",
+      desc: "Xem khối lượng giao dịch theo từng mức giá để biết vùng nào thị trường quan tâm nhất.",
+      image: "images/volume-profile.svg",
+      features: [
+        "POC – mức giá có khối lượng lớn nhất, giá hay quay về",
+        "Value Area (VAH – VAL): vùng chiếm ~70% khối lượng",
+        "HVN – vùng khối lượng dày, giá dễ đi chậm và giằng co",
+        "LVN – vùng khối lượng mỏng, giá thường chạy nhanh qua",
+        "Kết hợp với Fibo để chọn vùng vào lệnh chắc hơn"
+      ],
+      cta: { label: "Nhắn Zalo để học Volume Profile", url: "https://zalo.me/0896622426" } }
   ],
 
-  /* ---------- 9. CHÂN TRANG ---------- */
+  /* ---------- 5. CỘNG ĐỒNG (đang ẩn) ---------- */
+  communities: [],
+
+  /* ---------- 6. CHÂN TRANG ---------- */
   footerNote: "Hoàng Vũ · Nhẫn - Tâm - Hiểu.",
   disclaimer: "Cảnh báo rủi ro: Giao dịch Forex, Vàng và các sản phẩm đòn bẩy tiềm ẩn rủi ro cao và có thể mất toàn bộ vốn. Nội dung trên website chỉ mang tính chia sẻ kiến thức, không phải lời khuyên đầu tư. Hãy tự chịu trách nhiệm với quyết định của mình và tìm hiểu quy định pháp luật tại nơi bạn sinh sống."
 };

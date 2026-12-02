@@ -38,7 +38,10 @@
     book: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>',
     trail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg>',
     indicator: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v3M7 17v3M17 7v3M17 20v-2"/><rect x="4.5" y="7" width="5" height="10" rx="1.2"/><rect x="14.5" y="10" width="5" height="8" rx="1.2"/></svg>',
-    training: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>'
+    training: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>',
+    /* Mới: Fibonacci & Volume Profile */
+    fibo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M3 9.5h18M3 14h18M3 20h18" stroke-width="1.6" stroke-dasharray="2.5 2.5"/><path d="M5 19 12 5l7 9"/></svg>',
+    vp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 4h-5M21 8h-9M21 12h-15M21 16h-8M21 20h-4"/></svg>'
   };
   var icon = function (t) { return ICONS[t] || ICONS.link; };
 
@@ -48,9 +51,11 @@
   var contacts = (S.contacts || []).filter(function (c) { return c.url || c.qr; });
   var communities = S.communities || [];
   var tools = S.tools || [];
-  var faq = S.faq || [];
+  var analysis = S.analysis || [];
   var hasGold = !!((S.gold && S.gold.rows && S.gold.rows.length) || S.plan);
   var cidx = function (c) { return (S.contacts || []).indexOf(c); };
+  /* Mục chỉ hiện ở menu khi trang chủ thật sự có phần đó */
+  var hasSec = function (id) { return isHome ? !!document.getElementById(id) : true; };
 
   /* Liên kết liên hệ: có url -> <a>, chỉ có QR -> nút mở cửa sổ QR */
   var openTag = function (c, cls, label) {
@@ -78,11 +83,11 @@
       return openTag(c, "tbtn c-" + esc(c.type), c.label) + icon(c.type) + "<span>" + esc(c.label) + "</span>" + closeTag(c);
     }).join("");
     var nav = '<a href="' + home + '#lien-he">Liên hệ</a>' +
-      (hasGold ? '<a href="' + home + '#gia-vang">Vàng &amp; Plan</a>' : "") +
-      (communities.length ? '<a href="' + home + '#cong-dong">Cộng đồng</a>' : "") +
-      (tools.length ? '<a href="' + home + '#cong-cu">Công cụ</a>' : "") +
-      '<a href="' + home + '#giao-trinh">Giáo trình</a>' +
-      (faq.length ? '<a href="' + home + '#hoi-dap">Hỏi đáp</a>' : "");
+      (hasGold && hasSec("gia-vang") ? '<a href="' + home + '#gia-vang">Vàng &amp; Plan</a>' : "") +
+      (communities.length && hasSec("cong-dong") ? '<a href="' + home + '#cong-dong">Cộng đồng</a>' : "") +
+      (tools.length && hasSec("cong-cu") ? '<a href="' + home + '#cong-cu">Công cụ</a>' : "") +
+      (analysis.length && hasSec("fibo-vp") ? '<a href="' + home + '#fibo-vp">Fibo &amp; Volume</a>' : "") +
+      '<a href="' + COURSE + '">Giáo trình</a>';
     headerEl.className = "site-header";
     headerEl.innerHTML =
       '<div class="wrap bar">' +
@@ -91,6 +96,21 @@
         '<div class="top-actions">' + btns + "</div>" +
       "</div>";
   }
+
+  /* ---------- Thẻ công cụ (dùng chung cho Công cụ và Fibo & Volume) ---------- */
+  var toolCard = function (t) {
+    var feats = t.features || [], tags = t.tags || [], cta = t.cta || null;
+    return '<article class="card tool' + (t.wide ? " wide" : "") + '">' +
+      (t.image ? '<img class="cover" data-zoom="' + esc(t.image) + '" src="' + esc(t.image) + '" alt="' + esc(t.name) + '" loading="lazy">' : "") +
+      '<div class="body">' +
+        '<div class="t-ico">' + icon(t.icon) + "</div>" +
+        '<div><div class="badge">' + esc(t.badge) + "</div><h3>" + esc(t.name) + "</h3></div>" +
+        (tags.length ? '<div class="tags">' + tags.map(function (g2) { return "<span>" + esc(g2) + "</span>"; }).join("") + "</div>" : "") +
+        "<p>" + esc(t.desc) + "</p>" +
+        (feats.length ? "<ul>" + feats.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : '<div style="flex:1"></div>') +
+        (cta ? '<a class="btn btn-gold btn-sm" href="' + esc(cta.url) + '" target="_blank" rel="noopener">' + esc(cta.label) + " " + ICONS.arrow + "</a>" : "") +
+      "</div></article>";
+  };
 
   /* ---------- Trang chủ ---------- */
   var remove = function (id) { var e = $(id); if (e) e.remove(); };
@@ -125,7 +145,8 @@
       "</div>";
 
     /* Liên hệ */
-    $("#contact-grid").innerHTML = contacts.map(function (c) {
+    var cgrid = $("#contact-grid");
+    if (cgrid) cgrid.innerHTML = contacts.map(function (c) {
       var hasBoth = c.url && c.qr;
       return '<div class="card contact-card c-' + esc(c.type) + (c.featured ? " feat" : "") + '">' +
         (c.featured ? '<span class="fast"><i></i>' + UI.fast + "</span>" : "") +
@@ -138,29 +159,9 @@
         "</div>";
     }).join("");
 
-    /* Giá vàng + Plan */
-    if (hasGold) {
-      var g = S.gold, p = S.plan, gh = "";
-      if (g && g.rows && g.rows.length) {
-        gh += '<div class="card gprice"><h3>Giá vàng trong nước</h3>' +
-          "<table><thead><tr><th>Loại vàng</th><th>Mua vào</th><th>Bán ra</th></tr></thead><tbody>" +
-          g.rows.map(function (r) { return "<tr><td>" + esc(r.name) + '</td><td class="buy">' + esc(r.buy) + '</td><td class="sell">' + esc(r.sell) + "</td></tr>"; }).join("") +
-          "</tbody></table>" +
-          '<div class="world"><span>Vàng thế giới (XAU/USD)</span><span>' + esc(g.world) + "</span></div>" +
-          '<p class="meta">Đơn vị: ' + esc(g.unit) + ". Cập nhật lúc " + esc(g.updated) + ". " + esc(g.source) + "</p></div>";
-      }
-      if (p) {
-        gh += '<a class="card plan-teaser" href="' + esc(p.url) + '">' +
-          (p.preview ? '<img class="cover" src="' + esc(p.preview) + '" alt="' + esc(p.title) + '" loading="lazy">' : "") +
-          '<div class="body"><span class="pill">Plan SMC</span><h3>' + esc(p.title) + "</h3><p>" + esc(p.desc) + "</p>" +
-          '<span class="link-go">Xem plan chi tiết ' + ICONS.arrow + "</span></div></a>";
-      }
-      $("#gold-box").innerHTML = gh;
-    } else { remove("#gia-vang"); }
-
-    /* Cộng đồng */
-    if (communities.length) {
-      var cg = $("#comm-grid");
+    /* Cộng đồng (chỉ hiện khi index.html có section #cong-dong và data có nhóm) */
+    var cg = $("#comm-grid");
+    if (cg && communities.length) {
       if (communities.length === 1) cg.classList.add("single");
       cg.innerHTML = communities.map(function (c) {
         return '<a class="card comm c-' + esc(c.type) + '" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
@@ -173,45 +174,18 @@
     } else { remove("#cong-dong"); }
 
     /* Công cụ */
-    if (tools.length) {
-      var tg = $("#tool-grid");
+    var tg = $("#tool-grid");
+    if (tg && tools.length) {
       if (tools.length === 1) tg.classList.add("single");
-      tg.innerHTML = tools.map(function (t) {
-        var feats = t.features || [], tags = t.tags || [], cta = t.cta || null;
-        return '<article class="card tool' + (t.wide ? " wide" : "") + '">' +
-          (t.image ? '<img class="cover" data-zoom="' + esc(t.image) + '" src="' + esc(t.image) + '" alt="' + esc(t.name) + '" loading="lazy">' : "") +
-          '<div class="body">' +
-            '<div class="t-ico">' + icon(t.icon) + "</div>" +
-            '<div><div class="badge">' + esc(t.badge) + "</div><h3>" + esc(t.name) + "</h3></div>" +
-            (tags.length ? '<div class="tags">' + tags.map(function (g2) { return "<span>" + esc(g2) + "</span>"; }).join("") + "</div>" : "") +
-            "<p>" + esc(t.desc) + "</p>" +
-            (feats.length ? "<ul>" + feats.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : '<div style="flex:1"></div>') +
-            (cta ? '<a class="btn btn-gold btn-sm" href="' + esc(cta.url) + '" target="_blank" rel="noopener">' + esc(cta.label) + " " + ICONS.arrow + "</a>" : "") +
-          "</div></article>";
-      }).join("");
+      tg.innerHTML = tools.map(toolCard).join("");
     } else { remove("#cong-cu"); }
 
-    /* Giáo trình */
-    var c = S.course || {};
-    var adv = c.advanced && c.advanced.url
-      ? '<div class="adv"><b>' + esc(c.advanced.title) + "</b><p>" + esc(c.advanced.desc) + "</p>" +
-        '<a class="btn btn-zalo" href="' + esc(c.advanced.url) + '" target="_blank" rel="noopener">' + ICONS.zalo + " " + esc(c.advanced.label) + "</a></div>"
-      : "";
-    $("#course-box").innerHTML =
-      '<div><span class="pill">' + UI.free + "</span>" +
-      "<h3>" + esc(c.title) + "</h3><p>" + esc(c.desc) + "</p>" +
-      '<div class="cta-row"><a class="btn btn-gold" href="' + COURSE + '">' + UI.start + " " + ICONS.arrow + "</a></div>" + adv + "</div>" +
-      '<div class="lessons">' + (c.lessons || []).map(function (l, i) {
-        return '<a class="lesson-item" href="' + COURSE + "#" + esc(l.id) + '"><span class="n">' + (i + 1) + "</span>" +
-          "<span><b>" + esc(l.title) + "</b><small>" + esc(l.desc) + "</small></span></a>";
-      }).join("") + "</div>";
-
-    /* Hỏi đáp */
-    if (faq.length) {
-      $("#faq-list").innerHTML = faq.map(function (f, i) {
-        return '<details class="faq-item"' + (i === 0 ? " open" : "") + "><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>";
-      }).join("");
-    } else { remove("#hoi-dap"); }
+    /* Fibonacci & Volume Profile */
+    var ag = $("#analysis-grid");
+    if (ag && analysis.length) {
+      if (analysis.length === 1) ag.classList.add("single");
+      ag.innerHTML = analysis.map(toolCard).join("");
+    } else { remove("#fibo-vp"); }
   }
 
   /* ---------- Footer (mọi trang) ---------- */
@@ -239,7 +213,7 @@
     document.body.appendChild(fl);
   }
 
-  /* ---------- Cửa sổ hiện mã QR ---------- */
+  /* ---------- Cửa sổ hiện mã QR / phóng to ảnh ---------- */
   var modal = document.createElement("div");
   modal.className = "modal";
   modal.hidden = true;
